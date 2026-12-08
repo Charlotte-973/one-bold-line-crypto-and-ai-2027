@@ -16,6 +16,9 @@ LINE = (
     "spend it all without a human ever approving a single transaction."
 )
 
+# Bounty limit: the prediction must be a single line of 1-200 characters.
+MAX_LINE_LEN = 200
+
 
 def main():
     """Validate the line and write it to $MAKEFUN_OUTPUT_DIR/entry.txt."""
@@ -24,8 +27,8 @@ def main():
         raise ValueError("entry line must not be empty or whitespace only")
     if "\n" in text or "\r" in text:
         raise ValueError("entry line must be a single line")
-    if not 1 <= len(text) <= 200:
-        raise ValueError("entry line must be 1-200 characters")
+    if not 1 <= len(text) <= MAX_LINE_LEN:
+        raise ValueError(f"entry line must be 1-{MAX_LINE_LEN} characters")
     text.encode("utf-8")  # raises if not valid UTF-8
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
